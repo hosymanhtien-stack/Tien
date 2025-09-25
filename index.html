@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Ôn tập Nguyên lý Thống kê - SPSS</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      line-height: 1.6;
+      margin: 20px;
+      background: #f9f9f9;
+    }
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    .question {
+      background: #fff;
+      padding: 15px;
+      margin-bottom: 15px;
+      border-radius: 8px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+    .options label {
+      display: block;
+      margin: 5px 0;
+      cursor: pointer;
+    }
+    button {
+      margin-top: 10px;
+      padding: 6px 12px;
+      border: none;
+      background: #007bff;
+      color: white;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #0056b3;
+    }
+    .result {
+      margin-top: 10px;
+      font-weight: bold;
+    }
+    .correct { color: green; }
+    .wrong { color: red; }
+  </style>
+</head>
+<body>
+  <h2>Trắc nghiệm Ôn tập Nguyên lý Thống kê (SPSS)</h2>
+  <div id="quiz"></div>
+
+  <script>
+    const questions = [
+      {q: "Thống kê học nghiên cứu đối tượng nào?", opts: ["Mặt định tính của hiện tượng kinh tế – xã hội","Mặt số lượng trong mối quan hệ với chất lượng của hiện tượng","Các hiện tượng tự nhiên thuần túy","Lịch sử hình thành kinh tế"], ans: 1},
+      {q: "Đặc trưng quan trọng của hiện tượng thống kê là gì?", opts: ["Cá biệt, không lặp lại","Sự ngẫu nhiên, không có quy luật","Lặp lại nhiều lần và có tính quy luật số lớn","Tồn tại trong ý thức con người"], ans: 2},
+      {q: "Vai trò của thống kê trong nghiên cứu kinh tế – xã hội là gì?", opts: ["Chỉ để dự đoán thị trường chứng khoán","Cung cấp dữ liệu thực tiễn, phân tích, làm cơ sở ra quyết định","Chỉ phục vụ công tác kiểm toán","Không có vai trò trong quản lý nhà nước"], ans: 1},
+      {q: "Nhiệm vụ đầu tiên của thống kê học là:", opts: ["Phân tích dữ liệu","Thu thập số liệu","Kiểm định giả thuyết","Lập báo cáo"], ans: 1},
+      {q: "Thống kê giúp phát hiện điều gì trong hiện tượng kinh tế – xã hội?", opts: ["Mối liên hệ bản chất và quy luật phát triển","Quy luật tuyệt đối, không thay đổi","Chỉ phản ánh cá biệt, không quy luật","Tất cả đều sai"], ans: 0},
+      {q: "Trong quản lý kinh tế, thống kê có vai trò:", opts: ["Công cụ thông tin","Công cụ phân tích","Công cụ dự báo","Cả A, B, C"], ans: 3},
+      {q: "Quy luật số lớn khẳng định rằng:", opts: ["Số liệu càng ít thì càng chính xác","Khi số quan sát tăng, hiện tượng biểu hiện tính quy luật ổn định","Càng nhiều số liệu thì càng hỗn loạn","Không liên quan đến thống kê"], ans: 1},
+      {q: "Quy luật số lớn là cơ sở khoa học cho:", opts: ["Xác suất và thống kê","Lịch sử học","Văn học và nghệ thuật","Triết học duy tâm"], ans: 0},
+      {q: "Bước đầu tiên trong quá trình nghiên cứu thống kê là:", opts: ["Tổng hợp số liệu","Điều tra thống kê (thu thập dữ liệu)","Phân tích dữ liệu","Lập báo cáo"], ans: 1},
+      {q: "Quá trình nghiên cứu thống kê gồm mấy giai đoạn cơ bản?", opts: ["2","3","4","5"], ans: 1},
+      {q: "Điều tra toàn bộ có đặc điểm:", opts: ["Nhanh chóng, ít tốn kém","Độ chính xác cao, nhưng tốn nhiều chi phí và thời gian","Chỉ áp dụng cho mẫu nhỏ","Luôn hiệu quả hơn điều tra chọn mẫu"], ans: 1},
+      {q: "Điều tra chọn mẫu có ưu điểm:", opts: ["Tốn nhiều thời gian","Kết quả không có giá trị","Nhanh, tiết kiệm, vẫn đảm bảo tính đại diện","Không áp dụng được trong kinh tế"], ans: 2},
+      {q: "Một trong các yêu cầu cơ bản của điều tra thống kê là:", opts: ["Phải có kế hoạch, phương pháp và biểu mẫu rõ ràng","Tùy tiện, miễn có số liệu","Không cần định nghĩa tiêu thức","Chỉ cần số liệu định tính"], ans: 0},
+      {q: "Mục đích của tổng hợp thống kê là gì?", opts: ["Gom số liệu cho đẹp mắt","Biến dữ liệu thu thập thành thông tin có ý nghĩa","Loại bỏ số liệu sai","Không quan trọng"], ans: 1},
+      {q: "Các phương pháp tổng hợp thống kê gồm:", opts: ["Phân tổ thống kê","Tính toán chỉ tiêu","Lập bảng và đồ thị thống kê","Cả A, B, C"], ans: 3},
+      {q: "Mục tiêu của phân tích thống kê là:", opts: ["Tìm ra đặc trưng, xu hướng, mối liên hệ","Chỉ để trình bày số liệu","Xóa bỏ dữ liệu không cần thiết","Tăng số lượng bảng biểu"], ans: 0},
+      {q: "Kết quả cuối cùng của phân tích thống kê thường được dùng để:", opts: ["Ra quyết định quản lý, dự báo","Chỉ in báo cáo","Trình bày cho đẹp","Không có ý nghĩa gì"], ans: 0},
+      {q: "Tiêu thức thống kê là:", opts: ["Đặc điểm của từng đơn vị điều tra được chọn để nghiên cứu","Số liệu thu thập","Mẫu điều tra","Bảng thống kê"], ans: 0},
+      {q: "Đơn vị tổng thể là:", opts: ["Toàn bộ hiện tượng nghiên cứu","Một cá thể cụ thể thuộc hiện tượng","Biểu mẫu điều tra","Kết quả điều tra"], ans: 1},
+      {q: "Tổng thể thống kê là:", opts: ["Toàn bộ các đơn vị có cùng một đặc điểm nghiên cứu","Chỉ là mẫu điều tra","Bảng số liệu","Không có khái niệm rõ ràng"], ans: 0},
+      {q: "Thống kê được sử dụng trong quản lý kinh tế để:", opts: ["Dự báo xu hướng thị trường","Kiểm tra và giám sát thực hiện kế hoạch","Đánh giá hiệu quả hoạt động kinh doanh","Tất cả các phương án trên"], ans: 3},
+      {q: "Thống kê có vai trò đặc biệt quan trọng trong:", opts: ["Quản lý vĩ mô","Quản lý vi mô","Cả vĩ mô và vi mô","Không liên quan đến quản lý"], ans: 2},
+      {q: "Hiện tượng kinh tế – xã hội có tính quy luật thống kê vì:", opts: ["Xuất hiện ngẫu nhiên, không thể dự đoán","Có tính lặp lại, biểu hiện thông qua số lớn","Không phụ thuộc số lượng quan sát","Do con người áp đặt"], ans: 1},
+      {q: "Tính quy luật thống kê phản ánh:", opts: ["Quy luật tuyệt đối, không thay đổi","Quy luật khách quan, có thể nhận biết qua phân tích số liệu","Do nhà quản lý tự tạo ra","Không có ý nghĩa thực tiễn"], ans: 1},
+      {q: "Phương pháp thống kê cơ bản gồm:", opts: ["Điều tra, tổng hợp, phân tích","Diễn dịch, quy nạp","Thực nghiệm, mô hình hóa","So sánh, quy luật"], ans: 0},
+      {q: "Trong điều tra thống kê, để đảm bảo tính khách quan, cần:", opts: ["Đặt câu hỏi phù hợp, tiêu thức rõ ràng","Để người điều tra tự do ghi chép","Không cần quy định thống nhất","Chỉ phỏng vấn một vài người"], ans: 0},
+      {q: "Điều tra thường xuyên có đặc điểm:", opts: ["Thực hiện theo định kỳ, lâu dài","Chỉ thực hiện một lần","Không có giá trị pháp lý","Tự phát, không có kế hoạch"], ans: 0},
+      {q: "Điều tra toàn bộ thường được áp dụng khi:", opts: ["Tổng thể nhỏ, dễ tiếp cận","Tổng thể rất lớn","Dữ liệu khó thu thập","Không cần chính xác"], ans: 0},
+      {q: "Điều tra chọn mẫu có độ chính xác phụ thuộc vào:", opts: ["Cỡ mẫu và phương pháp chọn mẫu","Ý kiến chủ quan của điều tra viên","Số câu hỏi nhiều hay ít","Địa điểm điều tra"], ans: 0},
+      {q: "Sai số ngẫu nhiên là gì?", opts: ["Do cố ý làm sai","Do các yếu tố khách quan, khó tránh","Do thiết kế sai phương pháp","Do ghi chép thiếu trung thực"], ans: 1},
+      {q: "Sai số hệ thống thường xuất hiện khi:", opts: ["Thiết kế phương pháp điều tra chưa chuẩn","Người trả lời nhầm lẫn ngẫu nhiên","Số liệu quá nhiều","Phần mềm xử lý tự động"], ans: 0},
+      {q: "Tổng thể chung (population) là:", opts: ["Toàn bộ đơn vị có cùng đặc điểm nghiên cứu","Một phần của tổng thể","Các chỉ tiêu đã tính","Dữ liệu sai lệch"], ans: 0},
+      {q: "Mẫu điều tra (sample) là:", opts: ["Toàn bộ tổng thể","Một phần được chọn theo nguyên tắc khoa học để nghiên cứu","Một nhóm bất kỳ","Chỉ các đơn vị điển hình"], ans: 1},
+      {q: "Mục đích chọn mẫu là:", opts: ["Tiết kiệm chi phí, thời gian nhưng vẫn có tính đại diện","Tránh phải điều tra","Không cần phân tích","Tăng sai số"], ans: 0},
+      {q: "Thống kê trong doanh nghiệp giúp:", opts: ["Kiểm soát chi phí","Phân tích doanh thu, lợi nhuận","Dự đoán nhu cầu thị trường","Tất cả các phương án trên"], ans: 3},
+      {q: "Ở tầm vĩ mô, thống kê nhà nước dùng để:", opts: ["Xây dựng chính sách phát triển kinh tế – xã hội","Theo dõi lạm phát, tăng trưởng GDP","Kiểm soát nhập khẩu – xuất khẩu","Tất cả các phương án trên"], ans: 3},
+      {q: "Bảng thống kê là:", opts: ["Công cụ trình bày số liệu một cách có hệ thống","Văn bản hành chính","Sơ đồ tổ chức","Đồ họa trang trí"], ans: 0},
+      {q: "Các loại bảng thống kê cơ bản:", opts: ["Bảng một chiều, hai chiều, nhiều chiều","Bảng biểu mẫu hành chính","Bảng phân cấp","Chỉ có bảng số tuyệt đối"], ans: 0},
+      {q: "Đồ thị thống kê có tác dụng:", opts: ["Trực quan hóa số liệu, dễ nhận ra xu hướng","Trang trí báo cáo","Không có giá trị khoa học","Chỉ dùng trong toán học"], ans: 0},
+      {q: "SPSS được sử dụng trong môn học để:", opts: ["Nhập dữ liệu, xử lý thống kê, phân tích","Vẽ tranh minh họa","Viết báo cáo văn bản","Lưu trữ tài liệu hành chính"], ans: 0},
+      {q: "Trong SPSS, \"Variable View\" dùng để:", opts: ["Định nghĩa các biến (tiêu thức)","Nhập dữ liệu quan sát","Xem kết quả phân tích","Vẽ biểu đồ"], ans: 0},
+      {q: "Trong SPSS, \"Data View\" dùng để:", opts: ["Định nghĩa biến","Nhập và xem dữ liệu","Vẽ biểu đồ","Chạy mô hình hồi quy"], ans: 1},
+      {q: "Hiện tượng thống kê là:", opts: ["Một sự việc cá biệt","Toàn bộ các đơn vị có cùng tính chất trong thực tế","Một cá nhân riêng lẻ","Một bảng biểu"], ans: 1},
+      {q: "Đặc điểm của hiện tượng thống kê là:", opts: ["Cá biệt, không lặp lại","Lặp lại nhiều lần, số lớn, có tính quy luật","Không liên quan đến số lượng","Thuần túy định tính"], ans: 1},
+      {q: "Số liệu thống kê có thể biểu hiện dưới dạng:", opts: ["Số tuyệt đối","Số tương đối","Số trung bình","Cả A, B, C"], ans: 3},
+      {q: "Sinh viên học môn này sẽ:", opts: ["Hiểu nguyên lý thống kê","Biết cách tính toán chỉ tiêu","Vận dụng SPSS để xử lý dữ liệu","Tất cả các phương án trên"], ans: 3},
+      {q: "Kết quả học tập môn học giúp ích trực tiếp cho ngành:", opts: ["Kinh tế, quản trị, kế toán, tài chính","Toán học thuần túy","Văn học","Nghệ thuật"], ans: 0},
+      {q: "Thống kê kinh tế khác thống kê toán học ở chỗ:", opts: ["Chỉ quan tâm công thức","Ứng dụng trong phân tích hiện tượng kinh tế cụ thể","Không dùng dữ liệu thực tế","Không có khái niệm mẫu"], ans: 1},
+      {q: "Ba giai đoạn nghiên cứu thống kê theo đúng trình tự là:", opts: ["Phân tích → Điều tra → Tổng hợp","Điều tra → Tổng hợp → Phân tích","Tổng hợp → Điều tra → Phân tích","Điều tra → Phân tích → Tổng hợp"], ans: 1},
+      {q: "Ý nghĩa lớn nhất của thống kê là:", opts: ["Công cụ quản lý, ra quyết định dựa trên dữ liệu thực tiễn","Công cụ trang trí báo cáo","Phương tiện học toán","Phương tiện văn hóa"], ans: 0}
+    ];
+
+    const quizDiv = document.getElementById("quiz");
+
+    questions.forEach((item, index) => {
+      const qDiv = document.createElement("div");
+      qDiv.className = "question";
+
+      const qText = document.createElement("p");
+      qText.textContent = `Câu ${index+1}. ${item.q}`;
+      qDiv.appendChild(qText);
+
+      const optsDiv = document.createElement("div");
+      optsDiv.className = "options";
+
+      item.opts.forEach((opt, i) => {
+        const label = document.createElement("label");
+        const radio = document.createElement("input");
+        radio.type = "radio";
+        radio.name = "q" + index;
+        radio.value = i;
+        label.appendChild(radio);
+        label.appendChild(document.createTextNode(" " + opt));
+        optsDiv.appendChild(label);
+      });
+
+      qDiv.appendChild(optsDiv);
+
+      const btn = document.createElement("button");
+      btn.textContent = "Trả lời";
+      const result = document.createElement("div");
+      result.className = "result";
+
+      btn.addEventListener("click", () => {
+        const checked = qDiv.querySelector("input[type=radio]:checked");
+        if (!checked) {
+          alert("Vui lòng chọn một đáp án!");
+          return;
+        }
+        const answer = parseInt(checked.value);
+        if (answer === item.ans) {
+          result.textContent = "✔ Chính xác!";
+          result.className = "result correct";
+        } else {
+          result.textContent = "✘ Sai. Đáp án đúng là: " + item.opts[item.ans];
+          result.className = "result wrong";
+        }
+      });
+
+      qDiv.appendChild(btn);
+      qDiv.appendChild(result);
+
+      quizDiv.appendChild(qDiv);
+    });
+  </script>
+</body>
+</html>
